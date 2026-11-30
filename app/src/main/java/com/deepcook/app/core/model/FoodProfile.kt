@@ -47,17 +47,32 @@ fun UserData.recommendationProfile(): FoodProfile {
     return foodSetup.profile.copy(avoided = avoided, tastes = (foodSetup.profile.tastes + profile.likes) - avoided)
 }
 
-private fun String.containsAny(terms: List<String>): Boolean = terms.any { contains(it, ignoreCase = true) }
+private val foodAliasPattern = Regex(FoodRules.synonyms.keys.sortedByDescending { it.length }.joinToString("|") { Regex.escape(it) })
+private val foodPunctuation = Regex("""[\s\p{P}\p{S}]""")
+private fun normalizeFood(text: String): String = foodAliasPattern.replace(text.lowercase().replace(foodPunctuation, "")) {
+    FoodRules.synonyms.getValue(it.value)
+}
+private fun String.containsAny(terms: List<String>): Boolean {
+    val text = normalizeFood(this)
+    return terms.any { val food = normalizeFood(it); food.isNotEmpty() && text.contains(food) }
+}
+private fun ingredientTerms(label: String): List<String> = FoodRules.aliases[label] ?: label
+    .split(Regex("[、,，/|；;（）()]+"))
+    .map { it.trim().replace(Regex("^(?:不喜欢吃|不喜欢|不想吃|不吃|对)"), "").replace(Regex("(?:过敏|不耐受)$"), "").trim() }
+    .filter { it.isNotEmpty() }
+    .flatMap { FoodRules.aliases[normalizeFood(it)] ?: listOf(it) }
+
 
 val FoodProfile.hasRestrictions: Boolean get() = !allergens.isNullOrEmpty() || avoided.isNotEmpty() ||
     spice == "不吃辣" || diet in listOf("蛋奶素", "纯素")
 
-data class FoodConflict(val kind: String, val label: String, val ingredients: List<String>)
+data class FoodConflict(val kind: String, val label: String, val ingredients: List<String>) {
+    val level: String get() = if (kind == "allergen") "attention" else "warning"
+}
 data class FoodAssessment(val conflicts: List<FoodConflict>, val incomplete: Boolean) {
     val eligible: Boolean get() = conflicts.isEmpty() && !incomplete
 }
 
-val foodRestrictionNotice: String get() = FoodRules.notice
 
 /** Conservative text matching, including ingredients mentioned only in preparation/steps. */
 fun Recipe.foodAssessment(profile: FoodProfile): FoodAssessment {
@@ -71,8 +86,8 @@ fun Recipe.foodAssessment(profile: FoodProfile): FoodAssessment {
     }
     fun plantFree(text: String) = FoodRules.plantNames.fold(text) { value, term -> value.replace(term, "") }
     fun aliasClean(term: String): (String) -> String = if (term in listOf("牛奶及乳制品", "鱼类", "贝类", "海鲜", "动物内脏", "内脏")) ::plantFree else { text -> text }
-    profile.allergens.orEmpty().forEach { add("allergen", it, FoodRules.aliases[it] ?: listOf(it), aliasClean(it)) }
-    profile.avoided.forEach { add("avoid", it, FoodRules.aliases[it] ?: listOf(it), aliasClean(it)) }
+    profile.allergens.orEmpty().forEach { add("allergen", it, ingredientTerms(it), aliasClean(it)) }
+    profile.avoided.forEach { add("avoid", it, ingredientTerms(it), aliasClean(it)) }
     if (profile.spice == "不吃辣") add("spice", "不吃辣", FoodRules.aliases.getValue("辣"))
     if (profile.diet in listOf("蛋奶素", "纯素")) {
         add("diet", profile.diet!!, FoodRules.animal) {

@@ -42,4 +42,16 @@ class FoodRecommendationTest {
         assertEquals(setOf("酸甜"), profile.tastes)
         assertEquals(recipes.forFoodProfile(profile), (recipes + recipes).forFoodProfile(profile))
     }
+
+    @Test fun customAllergyAndDislikeHaveIndependentLevelsAndNoMatchHasNoConflicts() {
+        val profile = FoodProfile(allergens = setOf("西红柿"), avoided = setOf("鸡蛋"))
+        val matched = recipes.first { it.id == "tomato" }.foodAssessment(profile).conflicts
+        assertEquals(listOf("attention", "warning"), matched.map { it.level })
+        assertTrue(matched.first().ingredients.contains("番茄"))
+        assertTrue(recipes.first { it.id == "mushroom" }.foodAssessment(profile).conflicts.isEmpty())
+        assertTrue(recipes.first { it.id == "unknown" }.foodAssessment(profile).conflicts.isEmpty())
+        val reversed = recipes.first().copy(ingredients = listOf(Ingredient("i", "西红柿酱", "适量")), preparation = emptyList(), steps = emptyList())
+        assertEquals("西红柿酱", reversed.foodAssessment(FoodProfile(allergens = setOf("番茄"))).conflicts.single().ingredients.single())
+        assertEquals("attention", recipes.first { it.id == "tomato" }.foodAssessment(FoodProfile(allergens = setOf("对西红柿过敏"))).conflicts.single().level)
+    }
 }

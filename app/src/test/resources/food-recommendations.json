@@ -466,6 +466,77 @@
         "soup",
         "milk"
       ]
+    },
+    {
+      "name": "custom tomato synonym excludes canonical ingredient",
+      "profile": {
+        "cuisines": [],
+        "spice": null,
+        "tastes": [],
+        "diet": null,
+        "allergens": [
+          "西红柿"
+        ],
+        "avoided": [],
+        "experience": null,
+        "minutes": null,
+        "servings": null,
+        "goals": []
+      },
+      "ids": [
+        "pork",
+        "peanut",
+        "mushroom",
+        "soup",
+        "milk"
+      ]
+    },
+    {
+      "name": "custom soy synonym expands condiment aliases",
+      "profile": {
+        "cuisines": [],
+        "spice": null,
+        "tastes": [],
+        "diet": null,
+        "allergens": [
+          "黄豆"
+        ],
+        "avoided": [],
+        "experience": null,
+        "minutes": null,
+        "servings": null,
+        "goals": []
+      },
+      "ids": [
+        "tomato",
+        "peanut",
+        "mushroom",
+        "milk"
+      ]
+    },
+    {
+      "name": "custom preference synonym filters tomatoes",
+      "profile": {
+        "cuisines": [],
+        "spice": null,
+        "tastes": [],
+        "diet": null,
+        "allergens": null,
+        "avoided": [
+          "西红柿"
+        ],
+        "experience": null,
+        "minutes": null,
+        "servings": null,
+        "goals": []
+      },
+      "ids": [
+        "pork",
+        "peanut",
+        "mushroom",
+        "soup",
+        "milk"
+      ]
     }
   ]
 }

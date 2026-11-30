@@ -662,30 +662,26 @@ fun ReaderScreen(
 
 @Composable
 private fun FoodRestrictionWarning(recipe: Recipe, profile: FoodProfile) {
-    if (!profile.hasRestrictions) return
     val assessment = remember(recipe, profile) { recipe.foodAssessment(profile) }
-    val conflict = assessment.conflicts.isNotEmpty() || assessment.incomplete
-    Surface(
-        color = if (conflict) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(when {
-                assessment.conflicts.isNotEmpty() -> "这道菜与你的饮食限制有冲突"
-                assessment.incomplete -> "食材信息不完整，请先核对"
-                else -> "下厨前，请核对你的饮食限制"
-            }, style = MaterialTheme.typography.titleSmall)
-            assessment.conflicts.forEach { item ->
-                val kind = when (item.kind) { "allergen" -> "过敏 / 不耐受"; "avoid" -> "忌口"; "diet" -> "饮食方式"; else -> "辣度" }
-                Text("$kind：${item.label} · ${item.ingredients.joinToString("、")}", style = MaterialTheme.typography.bodySmall)
+    if (assessment.conflicts.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("attention", "warning").forEach { level ->
+            val matched = assessment.conflicts.filter { it.level == level }
+            if (matched.isNotEmpty()) {
+                Surface(
+                    color = if (level == "attention") MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(if (level == "attention") "ATTENTION · 过敏 / 不耐受" else "WARNING · 饮食偏好", style = MaterialTheme.typography.titleSmall)
+                        matched.forEach { item ->
+                            val kind = when (item.kind) { "allergen" -> "过敏 / 不耐受"; "avoid" -> "不喜欢 / 忌口"; "diet" -> "饮食方式"; else -> "辣度" }
+                            Text("$kind：${item.label} · ${item.ingredients.joinToString("、")}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
             }
-            if (assessment.conflicts.isEmpty()) {
-                val recorded = profile.allergens.orEmpty() + profile.avoided +
-                    listOfNotNull(profile.diet?.takeIf { it in listOf("蛋奶素", "纯素") }, profile.spice?.takeIf { it == "不吃辣" })
-                Text("已记录：${recorded.joinToString("、")}。", style = MaterialTheme.typography.bodySmall)
-            }
-            Text(foodRestrictionNotice, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
