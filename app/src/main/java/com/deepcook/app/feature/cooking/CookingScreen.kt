@@ -34,7 +34,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +56,7 @@ import com.deepcook.app.core.model.UserPreferences
 import com.deepcook.app.data.CookTimerService
 import com.deepcook.app.data.ai.AiExchange
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -79,9 +84,14 @@ fun CookingScreen(
     var showNotes by remember { mutableStateOf(false) }
     var question by remember { mutableStateOf("") }
     var listening by remember { mutableStateOf(false) }
-    // The assistant sheet: open while the microphone is on, then shows the answer before folding
-    // away. Its own state machine keeps voice, wake word and typing on one path.
+    // A small orb expands with live words and keeps the recipe controls available underneath.
     var assistant by remember { mutableStateOf(AssistantPhase.Hidden) }
+    var transcript by remember { mutableStateOf("") }
+    var awaitingVoiceAnswer by remember { mutableStateOf(false) }
+    var listeningJob by remember { mutableStateOf<Job?>(null) }
+    var bottomBarHeight by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    val questionFocus = remember { FocusRequester() }
     var level by remember { mutableFloatStateOf(0f) }
     var assistantError by remember { mutableStateOf<String?>(null) }
     var announcedNote by remember(recipe.id) { mutableStateOf(false) }
@@ -93,7 +103,7 @@ fun CookingScreen(
     // calls back, and the system dialog fails the same way, so the bundled sherpa-onnx model is
     // the primary path. No service, no network.
     val offline = remember { OfflineSpeechInput(context) }
-    // The recogniser is ~24 MB; load it while the cook is reading the first step.
+    // Prepare the offline recognizers while the first step is visible.
     LaunchedEffect(offline) { offline.prepare() }
     val wakeRef = remember { mutableStateOf<WakeWordEngine?>(null) }
     val wakeEvents = remember { Channel<Unit>(Channel.CONFLATED) }
@@ -107,10 +117,10 @@ fun CookingScreen(
         vm.speech.collect { sentence -> speaker.speak(sentence) }
     }
     DisposableEffect(speaker) {
-        onDispose {
-            offline.release()
-            speaker.destroy()
-        }
+        onDispose { speaker.destroy() }
+    }
+    DisposableEffect(offline) {
+        onDispose { offline.release() }
     }
     LaunchedEffect(state.notes, preferences.speakAnswers) {
         val latest = state.notes.firstOrNull() ?: return@LaunchedEffect
@@ -169,14 +179,18 @@ fun CookingScreen(
     }
 
     fun beginListening(fromWake: Boolean = false) {
+        listeningJob?.cancel()
+        offline.stop()
         wakeRef.value?.stop()
         speaker.stop()
         listening = true
         assistantError = null
+        transcript = ""
+        awaitingVoiceAnswer = false
         level = 0f
         assistant = if (fromWake) AssistantPhase.Greeting else AssistantPhase.Listening
         // Give the audio route a moment after TTS stops, otherwise the first syllable is clipped.
-        scope.launch {
+        listeningJob = scope.launch {
             delay(if (preferences.wakeWordEnabled) 500 else 250)
             if (!listening) return@launch
             offline.start(
@@ -186,8 +200,15 @@ fun CookingScreen(
                         assistant = AssistantPhase.Listening
                     }
                 },
+                onPartial = { text ->
+                    transcript = text
+                    if (text.isNotBlank()) assistant = AssistantPhase.Listening
+                },
+                onProcessing = { assistant = AssistantPhase.Recognizing },
                 onFinal = { recognized ->
                     listening = false
+                    transcript = recognized
+                    awaitingVoiceAnswer = true
                     assistant = AssistantPhase.Recognizing
                     keyboard?.hide()
                     speaker.stop()
@@ -205,8 +226,10 @@ fun CookingScreen(
     }
 
     fun closeAssistant() {
+        listeningJob?.cancel()
         offline.stop()
         listening = false
+        awaitingVoiceAnswer = false
         assistant = AssistantPhase.Hidden
         if (preferences.wakeWordEnabled) wakeRef.value?.start()
     }
@@ -215,9 +238,9 @@ fun CookingScreen(
         if (assistant == AssistantPhase.Hidden) onBack() else closeAssistant()
     }
 
-    // The answer started (or the model is thinking): move the sheet from recognising to answering.
-    LaunchedEffect(state.ai.answer, state.ai.thinking, assistant) {
-        if (assistant == AssistantPhase.Recognizing && (state.ai.answer.isNotEmpty() || state.ai.thinking)) {
+    // Recognition's second pass must finish before any earlier AI answer can be displayed.
+    LaunchedEffect(state.ai.answer, state.ai.thinking, assistant, awaitingVoiceAnswer) {
+        if (assistant == AssistantPhase.Recognizing && awaitingVoiceAnswer && (state.ai.answer.isNotEmpty() || state.ai.thinking)) {
             assistant = AssistantPhase.Answering
         }
     }
@@ -252,32 +275,38 @@ fun CookingScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val wakeEnabled = rememberUpdatedState(preferences.wakeWordEnabled)
 
-    // "小厨小厨" heard: buzz, then open the assistant sheet without showing any transcript.
+    // Wake-word activation opens the same orb as the microphone button.
     LaunchedEffect(wakeEvents) {
         for (ignored in wakeEvents) {
-            buzz(context)
-            if (!listening) beginListening(fromWake = true)
+            if (wakeEnabled.value && !listening &&
+                lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                buzz(context)
+                beginListening(fromWake = true)
+            }
         }
     }
     // After a spoken question, give the answer a moment, then listen for the wake word again.
     LaunchedEffect(voiceEvents) {
         for (ignored in voiceEvents) {
             delay(2_500)
-            if (preferences.wakeWordEnabled) wakeWord.start()
+            if (wakeEnabled.value && !listening &&
+                lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) wakeWord.start()
         }
     }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_RESUME -> if (wakeEnabled.value && hasMicrophone(context)) wakeWord.start()
+                Lifecycle.Event.ON_RESUME -> if (wakeEnabled.value && !listening && hasMicrophone(context)) wakeWord.start()
                 Lifecycle.Event.ON_PAUSE -> {
                     wakeWord.stop()
                     // Leaving the screen must also close the microphone: this app never records
                     // while it is in the background, which is why no microphone foreground
                     // service is declared.
                     if (listening) {
+                        listeningJob?.cancel()
                         offline.stop()
                         listening = false
+                        awaitingVoiceAnswer = false
                         assistant = AssistantPhase.Hidden
                     }
                 }
@@ -299,13 +328,12 @@ fun CookingScreen(
             snackbars.showSnackbar("开启唤醒词需要麦克风权限")
             return@LaunchedEffect
         }
-        if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (!listening && lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             wakeWord.start()
         }
     }
 
-    // The assistant sheet is drawn over the whole screen, including the bottom bar, so it needs a
-    // box outside the scaffold.
+    // The assistant floats above the measured controls, with no modal backdrop or touch shield.
     Box(Modifier.fillMaxSize()) {
         Scaffold(
         // The whole screen ends above the keyboard, so the input row sits exactly on top of it
@@ -334,7 +362,7 @@ fun CookingScreen(
         },
         snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
-            Surface(tonalElevation = 3.dp) {
+            Surface(modifier = Modifier.onSizeChanged { bottomBarHeight = it.height }, tonalElevation = 3.dp) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Column(
                         Modifier.widthIn(max = 720.dp).fillMaxWidth()
@@ -356,8 +384,11 @@ fun CookingScreen(
                         ) {
                             OutlinedTextField(
                                 value = question,
-                                onValueChange = { question = it.take(120) },
-                                modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                                onValueChange = {
+                                    if (listening) closeAssistant()
+                                    question = it.take(120)
+                                },
+                                modifier = Modifier.weight(1f).heightIn(min = 52.dp).focusRequester(questionFocus),
                                 placeholder = { Text("问一句：盐放多少？") },
                                 singleLine = true,
                                 shape = RoundedCornerShape(24.dp),
@@ -386,6 +417,7 @@ fun CookingScreen(
                             }
                             FilledIconButton(
                                 onClick = {
+                                    if (listening) closeAssistant()
                                     speaker.stop()
                                     vm.ask(question)
                                     question = ""
@@ -517,6 +549,7 @@ fun CookingScreen(
         AssistantPanel(
             phase = assistant,
             level = level,
+            transcript = transcript,
             question = state.ai.question,
             answer = state.ai.answer,
             thinking = state.ai.thinking,
@@ -524,9 +557,17 @@ fun CookingScreen(
             onCancel = { closeAssistant() },
             onRetry = { beginListening() },
             onType = {
-                assistant = AssistantPhase.Hidden
+                closeAssistant()
+                questionFocus.requestFocus()
                 keyboard?.show()
             },
+            onAnswer = {
+                closeAssistant()
+                showHistory = true
+            },
+            modifier = Modifier.align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                .padding(bottom = with(density) { bottomBarHeight.toDp() } + 12.dp),
         )
     }
 

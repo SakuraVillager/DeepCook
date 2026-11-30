@@ -25,7 +25,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlin.math.sqrt
 
 /**
@@ -52,6 +56,10 @@ class OfflineSpeechInput(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val main = Handler(Looper.getMainLooper())
     private var job: Job? = null
+    private val engines = Mutex()
+
+    @Volatile
+    private var generation = 0L
 
     private var streaming: OnlineRecognizer? = null
     private var offline: OfflineRecognizer? = null
@@ -75,8 +83,12 @@ class OfflineSpeechInput(private val context: Context) {
     fun prepare() {
         if (streaming == null || offline == null) {
             scope.launch {
-                streamingOrNull()
-                offlineOrNull()
+                engines.withLock {
+                    if (!disposed) {
+                        streamingOrNull()
+                        offlineOrNull()
+                    }
+                }
             }
         }
     }
@@ -84,22 +96,30 @@ class OfflineSpeechInput(private val context: Context) {
     /**
      * Starts one utterance. Callbacks arrive on the main thread. [onLevel] is the microphone level
      * (0..1) for the listening animation, [onFinal] carries the recognised text when the speaker
-     * stops or [stop] is called, and [onError] explains why nothing was heard.
-     *
-     * The streaming model's words are never surfaced: it only says when the sentence ended.
+     * stops, [onPartial] carries live words, and [onProcessing] marks final offline refinement.
+     * [stop] cancels the utterance without submitting text, including queued callbacks.
      */
     fun start(
         onLevel: (Float) -> Unit,
         onFinal: (String) -> Unit,
         onError: (String) -> Unit,
+        onPartial: (String) -> Unit = {},
+        onProcessing: () -> Unit = {},
     ) {
+        if (disposed) return
         stop()
+        val token = generation
         active = true
-        job = scope.launch { loop(onLevel, onFinal, onError) }
+        job = scope.launch {
+            engines.withLock {
+                if (token == generation && !disposed) loop(token, onLevel, onFinal, onError, onPartial, onProcessing)
+            }
+        }
     }
 
-    /** Ends the utterance; whatever has been heard so far is delivered as the final text. */
+    /** Cancels the utterance and suppresses any in-flight recognition result. */
     fun stop() {
+        generation++
         active = false
         runCatching { recorder?.stop() }
         job?.cancel()
@@ -109,59 +129,70 @@ class OfflineSpeechInput(private val context: Context) {
     fun release() {
         disposed = true
         stop()
-        scope.cancel()
-        runCatching { streaming?.release() }
-        runCatching { offline?.release() }
-        streaming = null
-        offline = null
+        // Native decoding cannot be interrupted mid-call. Release its models only after it exits.
+        scope.launch {
+            engines.withLock {
+                runCatching { streaming?.release() }
+                runCatching { offline?.release() }
+                streaming = null
+                offline = null
+            }
+            scope.cancel()
+        }
     }
 
-    private fun loop(
+    private suspend fun loop(
+        token: Long,
         onLevel: (Float) -> Unit,
         onFinal: (String) -> Unit,
         onError: (String) -> Unit,
+        onPartial: (String) -> Unit,
+        onProcessing: () -> Unit,
     ) {
         // 没有权限时直接说清楚，否则 AudioRecord 构造失败会被下面的 catch 归成「被占用」。
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
         ) {
-            active = false
-            post { onError("没有麦克风权限，请在系统设置里允许使用麦克风") }
+            if (token == generation) active = false
+            post(token) { onError("没有麦克风权限，请在系统设置里允许使用麦克风") }
             return
         }
         val engine = streamingOrNull()
+        currentCoroutineContext().ensureActive()
         if (engine == null) {
-            active = false
-            post { onError("端侧识别模型没能加载") }
+            if (token == generation) active = false
+            post(token) { onError("端侧识别模型没能加载") }
             return
         }
         val stream = runCatching { engine.createStream("") }.getOrNull()
         if (stream == null) {
-            active = false
-            post { onError("端侧识别启动失败") }
+            if (token == generation) active = false
+            post(token) { onError("端侧识别启动失败") }
             return
         }
         val minimum = AudioRecord.getMinBufferSize(SAMPLE_RATE, CHANNEL, ENCODING)
         val size = maxOf(minimum, SAMPLE_RATE / 10 * 2 * 2)
         val record = runCatching { AudioRecord(SOURCE, SAMPLE_RATE, CHANNEL, ENCODING, size) }.getOrNull()
         if (record == null || record.state != AudioRecord.STATE_INITIALIZED) {
-            active = false
+            if (token == generation) active = false
             runCatching { record?.release() }
             recorder = null
             runCatching { stream.release() }
-            post { onError("麦克风打不开，可能被别的应用占用") }
+            post(token) { onError("麦克风打不开，可能被别的应用占用") }
             return
         }
         recorder = record
         val chunks = ArrayList<FloatArray>()
         var preview = ""
         var peak = 0f
+        var failed = false
         try {
             record.startRecording()
             val buffer = ShortArray(1600)
             val startedAt = System.currentTimeMillis()
             var lastPushAt = 0L
-            while (active) {
+            while (active && token == generation) {
+                currentCoroutineContext().ensureActive()
                 val read = record.read(buffer, 0, buffer.size)
                 if (read <= 0) continue
                 val samples = FloatArray(read) { buffer[it] / 32768f }
@@ -174,16 +205,20 @@ class OfflineSpeechInput(private val context: Context) {
                 stream.acceptWaveform(samples, SAMPLE_RATE)
                 while (engine.isReady(stream)) engine.decode(stream)
                 val partial = engine.getResult(stream).text
-                if (partial.isNotEmpty()) preview = partial
+                if (partial.isNotEmpty() && partial != preview) {
+                    preview = partial
+                    post(token) { onPartial(partial) }
+                }
                 if (now - lastPushAt > 80) {
                     lastPushAt = now
                     val shown = (rms / LEVEL_SCALE).coerceIn(0f, 1f)
-                    post { onLevel(shown) }
+                    post(token) { onLevel(shown) }
                 }
                 when {
                     // Nothing at all has been heard: say so instead of waiting out the maximum.
                     preview.isEmpty() && now - startedAt > 8_000 && peak < AUDIBLE_LEVEL -> {
-                        post { onError("麦克风里没有声音进来（可能被系统静音或占用）") }
+                        failed = true
+                        post(token) { onError("麦克风里没有声音进来（可能被系统静音或占用）") }
                         break
                     }
                     // The streaming model's endpoint rule decides "said it": a real pause in the
@@ -198,24 +233,31 @@ class OfflineSpeechInput(private val context: Context) {
             while (engine.isReady(stream)) engine.decode(stream)
             preview = engine.getResult(stream).text.ifBlank { preview }
         } catch (error: Throwable) {
-            post { onError(error.message ?: "识别出错") }
+            failed = true
+            post(token) { onError(error.message ?: "识别出错") }
         } finally {
-            active = false
+            if (token == generation) active = false
             runCatching { record.stop() }
             runCatching { record.release() }
             recorder = null
             runCatching { stream.release() }
         }
-        if (disposed) return
+        if (disposed || token != generation || failed) return
+        currentCoroutineContext().ensureActive()
         // Second pass: the same clip through SenseVoice, which does not confuse homophones and
         // survives the long utterances Paraformer returned empty. If it is unavailable the
         // streaming text still stands.
+        post(token) {
+            if (preview.isNotBlank()) onPartial(preview)
+            onProcessing()
+        }
         val refined = transcribe(join(chunks))
+        currentCoroutineContext().ensureActive()
         val result = refined.trim().ifEmpty { preview.trim() }
         if (result.isEmpty()) {
-            post { onError("没听清，再说一次") }
+            post(token) { onError("没听清，再说一次") }
         } else {
-            post { onFinal(result) }
+            post(token) { onFinal(result) }
         }
     }
 
@@ -312,9 +354,9 @@ class OfflineSpeechInput(private val context: Context) {
         enableEndpoint = true,
     )
 
-    private fun post(block: () -> Unit) {
-        if (disposed) return
-        main.post { if (!disposed) block() }
+    private fun post(token: Long, block: () -> Unit) {
+        if (disposed || token != generation) return
+        main.post { if (!disposed && token == generation) block() }
     }
 
     private companion object {
