@@ -133,6 +133,1374 @@
       "license": "Unlicense",
       "transformation": "centre cropped to 4:3, resized to 1200x900, JPEG q82",
       "bytes": 130853
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-cn-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-cn-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-cn-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-cn-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-cn-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-cn-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-cn-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-cn-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated cn cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-cn-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated jpkr cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-jpkr-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-western-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-western-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-western-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-western-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-western-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-western-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-western-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-western-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated western cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-western-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-sea-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-sea-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-sea-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-sea-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-sea-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-sea-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-sea-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-sea-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated sea cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-sea-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-baking-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-baking-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-baking-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-baking-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-baking-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-baking-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-baking-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-baking-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated baking cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-baking-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-staples-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-staples-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-staples-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-staples-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-staples-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-staples-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-staples-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-staples-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated staples cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-staples-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps",
+      "path": "AI-generated seafood cooking-step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai-seafood-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-wok step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-wok-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-soup step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-soup-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated cn-braise step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-cn-braise-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated jp-sea step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-jp-sea-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated kr step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-kr-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated west-pan step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-west-pan-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated bake-pastry step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-bake-pastry-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v2",
+      "path": "AI-generated staple-noodle step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai2-staple-noodle-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-quick step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-quick-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated cn-seafood step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai3-cn-seafood-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated jp-soup step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai3-jp-soup-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 01",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-01.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 02",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-02.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 03",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-03.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 04",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-04.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 05",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-05.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 06",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-06.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 07",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-07.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 08",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-08.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
+    },
+    {
+      "recipeId": "generated-cooking-steps-v3",
+      "path": "AI-generated dessert-drink step tile 09",
+      "url": null,
+      "bundled": "photos/step-ai3-dessert-drink-09.jpg",
+      "license": "AI-generated",
+      "transformation": "Cropped from a generated 3×3 contact sheet"
     }
   ],
   "cc0Expansion": {
