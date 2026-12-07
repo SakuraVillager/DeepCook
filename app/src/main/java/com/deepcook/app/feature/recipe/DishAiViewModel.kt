@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.deepcook.app.core.model.AiOverlay
 import com.deepcook.app.core.model.Ingredient
 import com.deepcook.app.core.model.Recipe
+import com.deepcook.app.core.model.RecipeStep
 import com.deepcook.app.core.model.UserData
 import com.deepcook.app.data.AiOverlayStore
 import com.deepcook.app.data.UserDataRepository
@@ -14,7 +15,6 @@ import com.deepcook.app.data.ai.DishAnswer
 import com.deepcook.app.data.ai.DishContextBuilder
 import com.deepcook.app.data.ai.ServingScale
 import com.deepcook.app.data.ai.Substitutions
-import com.deepcook.app.data.ai.ZhipuGateway
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
  * The detail page's own assistant: serving maths, a missing ingredient, or "why did mine go wrong".
  *
  * Local answers win. Scaling is computed, not asked; the common swaps come from [Substitutions];
- * only the questions left are sent to the model. When the free model is queued or offline, the page
+ * only the questions left are sent to the model. When the gateway is busy or offline, the page
  * falls back to the recipe's own words instead of an empty card, and the same 2.5 s deadline as the
  * cooking screen keeps a tap from looking like nothing happened.
  */
@@ -75,7 +75,7 @@ class DishAiViewModel(
         val servingsOptions: List<Int> get() = servingsBase?.let(ServingScale::options) ?: emptyList()
     }
 
-    private data class Pending(val asked: String, val question: String, val fallback: String)
+    private data class Pending(val asked: String, val question: String, val fallback: String, val step: RecipeStep?)
 
     private val _state = MutableStateFlow(
         UiState(
@@ -158,7 +158,7 @@ class DishAiViewModel(
     }
 
     /** The free-text box: a failed attempt, or any other question about the dish. */
-    fun askDiagnosis(raw: String) {
+    fun askDiagnosis(raw: String, step: RecipeStep? = null) {
         val question = raw.trim()
         if (question.isEmpty()) return
         // "没有蚝油怎么办" typed into the box still gets the instant local answer.
@@ -168,12 +168,13 @@ class DishAiViewModel(
                 return
             }
         }
-        ask(question, question, DishAnswer.recipeFallback(recipe))
+        val fallback = step?.let { "本步原文：${it.text}" } ?: DishAnswer.recipeFallback(recipe)
+        ask(question, question, fallback, step)
     }
 
     fun retry() {
         val last = pending ?: return
-        ask(last.asked, last.question, last.fallback)
+        ask(last.asked, last.question, last.fallback, last.step)
     }
 
     fun dismiss() {
@@ -196,10 +197,10 @@ class DishAiViewModel(
     /**
      * Streams one model answer, keeping [fallback] on screen if no token arrives within the
      * deadline. The request is not cancelled at the deadline: the answer still replaces the
-     * fallback when the free model finally starts talking.
+     * fallback when the gateway starts replying.
      */
-    private fun ask(asked: String, question: String, fallback: String) {
-        pending = Pending(asked, question, fallback)
+    private fun ask(asked: String, question: String, fallback: String, step: RecipeStep? = null) {
+        pending = Pending(asked, question, fallback, step)
         cancelRunning()
         val myToken = token
         _state.update { it.copy(answer = Answer(asked = asked, thinking = true)) }
@@ -222,41 +223,30 @@ class DishAiViewModel(
                 }
             }
             try {
-                for (attempt in 1..MAX_ATTEMPTS) {
-                    if (myToken != token) return@launch
-                    // When the primary free model is queued, the second attempt uses the fallback.
-                    val model = if (attempt > 1 && failure == AiEvent.Busy) {
-                        ZhipuGateway.FALLBACK_MODEL
-                    } else {
-                        null
-                    }
-                    ai.stream(builder.messages(recipe, user, question, overlay), model = model).collect { event ->
-                        when (event) {
-                            is AiEvent.Delta -> {
-                                if (!got) deadline.cancel()
-                                got = true
-                                if (myToken == token) {
-                                    _state.update { current ->
-                                        val answer = current.answer ?: return@update current
-                                        // The fallback text is replaced, not appended to.
-                                        val base = if (answer.source == Source.FALLBACK) "" else answer.text
-                                        current.copy(
-                                            answer = answer.copy(
-                                                text = base + event.text,
-                                                hint = null,
-                                                thinking = false,
-                                                source = Source.AI,
-                                            ),
-                                        )
-                                    }
+                ai.stream(builder.messages(recipe, user, question, overlay, step)).collect { event ->
+                    when (event) {
+                        is AiEvent.Delta -> {
+                            if (!got) deadline.cancel()
+                            got = true
+                            if (myToken == token) {
+                                _state.update { current ->
+                                    val answer = current.answer ?: return@update current
+                                    // The fallback text is replaced, not appended to.
+                                    val base = if (answer.source == Source.FALLBACK) "" else answer.text
+                                    current.copy(
+                                        answer = answer.copy(
+                                            text = base + event.text,
+                                            hint = null,
+                                            thinking = false,
+                                            source = Source.AI,
+                                        ),
+                                    )
                                 }
                             }
-
-                            else -> failure = event
                         }
+
+                        else -> failure = event
                     }
-                    if (got || myToken != token) break
-                    if (attempt < MAX_ATTEMPTS && failure != AiEvent.Busy) delay(RETRY_DELAY_MS)
                 }
             } catch (error: CancellationException) {
                 throw error
@@ -279,7 +269,7 @@ class DishAiViewModel(
                 }
             } else {
                 _state.update {
-                    it.copy(answer = current.copy(text = shaped, hint = null, thinking = false, source = Source.AI))
+                    it.copy(answer = current.copy(text = shaped, hint = failureHint(failure), thinking = false, source = Source.AI))
                 }
             }
         }
@@ -288,10 +278,10 @@ class DishAiViewModel(
     private fun failureHint(failure: AiEvent?): String? = when (failure) {
         AiEvent.Busy -> "$BUSY_HINT，下面是菜谱里的内容"
         AiEvent.Offline -> "手机没网，下面是菜谱里的内容"
-        is AiEvent.Failed -> when (failure.status) {
-            401, 403 -> "AI 认证失败（${failure.status}）"
-            null -> "连不上 AI，下面是菜谱里的内容"
-            else -> "AI 出错了（${failure.status}），下面是菜谱里的内容"
+        is AiEvent.Failed -> failure.message ?: when (failure.status) {
+            401 -> "请先登录再使用小厨。"
+            403 -> "当前账号未获准使用小厨。"
+            else -> "小厨暂时无法回复，请稍后重试。"
         }
 
         else -> null
@@ -299,10 +289,8 @@ class DishAiViewModel(
 
     private companion object {
         const val FIRST_TOKEN_TIMEOUT_MS = 2_500L
-        const val RETRY_DELAY_MS = 1_000L
-        const val MAX_ATTEMPTS = 2
         const val TIMEOUT_HINT = "AI 正在排队，下面是菜谱里的内容"
-        const val BUSY_HINT = "AI 正忙（免费模型排队中）"
+        const val BUSY_HINT = "小厨正在忙"
 
         /** Words that make a typed question a "what can I use instead" question. */
         val SubstitutionIntent = listOf("没有", "代替", "替代", "用什么", "少了", "缺")

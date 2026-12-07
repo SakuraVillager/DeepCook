@@ -253,6 +253,37 @@ class BrowserFlowTest {
         compose.onNodeWithText("内容与来源").assertIsDisplayed()
     }
 
+    @Test fun floatingAssistantOpensOnTheRecipeAndItsCurrentStep() {
+        val steps = catalog().first { it.id == "braised-pork" }.steps
+        val orb = compose.onNodeWithTag("kitchen-assistant-orb")
+        compose.onNodeWithText("红烧肉").performClick()
+        compose.onNodeWithText("问 AI").assertDoesNotExist()
+        orb.assertIsDisplayed().performClick()
+        compose.onNodeWithText("缺料替代").performClick()
+        compose.onNodeWithText("没有哪样材料？").assertIsDisplayed()
+        compose.onNodeWithContentDescription("返回小厨").performClick()
+        compose.onNodeWithText("想问小厨什么？").assertIsDisplayed()
+        compose.onNodeWithContentDescription("关闭小厨").performClick()
+
+        compose.onNodeWithText("分步阅读").performClick()
+        compose.onNodeWithText("第 1 / ${steps.size} 步").assertIsDisplayed()
+        compose.onNodeWithText("下一步").performClick()
+        orb.assertIsDisplayed().performClick()
+        compose.onNodeWithText("第 ${steps[1].order} 步 · ${steps[1].title}").assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).performTextInput("这一步怎么做？")
+        compose.onNodeWithContentDescription("发送").performClick()
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithText("本步原文", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription("关闭小厨").performClick()
+        compose.onNodeWithContentDescription("返回").performClick()
+
+        compose.onNodeWithTag("bottom-cooking-mode").performClick()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        orb.assertIsDisplayed().performClick()
+        compose.onNodeWithText("想问这一步什么？").assertIsDisplayed()
+    }
+
     @Test fun repeatedRecipeTapDoesNotCreateDuplicateDetailPages() {
         compose.mainClock.autoAdvance = false
         try {

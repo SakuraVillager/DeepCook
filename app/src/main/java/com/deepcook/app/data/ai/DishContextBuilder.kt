@@ -3,6 +3,7 @@ package com.deepcook.app.data.ai
 import com.deepcook.app.core.model.AiOverlay
 import com.deepcook.app.core.model.Ingredient
 import com.deepcook.app.core.model.Recipe
+import com.deepcook.app.core.model.RecipeStep
 import com.deepcook.app.core.model.UserData
 
 /**
@@ -17,12 +18,13 @@ class DishContextBuilder {
         user: UserData,
         question: String,
         overlay: AiOverlay? = null,
+        step: RecipeStep? = null,
     ): List<AiMessage> = listOf(
-        AiMessage.system(PromptRules.DISH + "\n\n" + facts(recipe, user, overlay)),
+        AiMessage.system(PromptRules.DISH + "\n\n" + facts(recipe, user, overlay, step)),
         AiMessage.user(question),
     )
 
-    private fun facts(recipe: Recipe, user: UserData, overlay: AiOverlay?): String {
+    private fun facts(recipe: Recipe, user: UserData, overlay: AiOverlay?, step: RecipeStep?): String {
         val profile = user.profile
         val minutes = overlay?.minutes ?: recipe.minutes
         val difficulty = overlay?.difficulty ?: recipe.difficulty
@@ -36,6 +38,11 @@ class DishContextBuilder {
                 "【这道菜】${recipe.title}｜${recipe.region}｜用时 ${minutes?.toString() ?: "未标注"} 分钟" +
                     "｜难度 ${difficulty?.let { "$it/5" } ?: "未标注"}｜份量 ${servings.ifBlank { "未标注" }}",
             )
+            if (step != null) {
+                appendLine("【正在阅读】第 ${step.order} 步 · ${step.title}")
+                appendLine(step.text)
+                step.visibleCue?.let { appendLine("观察提示：$it") }
+            }
             if (recipe.ingredients.isNotEmpty()) {
                 appendLine(
                     "【材料】" + recipe.ingredients.take(20).joinToString("、") { "${it.name} ${amountOf(it)}" },

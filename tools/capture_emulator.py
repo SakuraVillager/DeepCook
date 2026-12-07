@@ -13,6 +13,9 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 
+APP_ID = "cn.jijiz.deepcook"
+MAIN_ACTIVITY = f"{APP_ID}/com.deepcook.app.MainActivity"
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/screenshots"
 
@@ -59,9 +62,9 @@ def main():
     def back(): shell("input", "keyevent", "4"); time.sleep(.5)
     try:
         if args.reset_user_data:
-            shell("pm", "clear", "com.deepcook.app")
-        shell("am", "force-stop", "com.deepcook.app")
-        shell("am", "start", "-W", "-n", "com.deepcook.app/.MainActivity")
+            shell("pm", "clear", APP_ID)
+        shell("am", "force-stop", APP_ID)
+        shell("am", "start", "-W", "-n", MAIN_ACTIVITY)
         capture("home-412")
         if args.kitchen_only:
             def reveal(label):
@@ -255,8 +258,8 @@ def main():
         tap("我的"); tap("设置")
         capture("settings-font-200")
         shell("settings", "put", "system", "font_scale", "1.0")
-        shell("am", "force-stop", "com.deepcook.app")
-        shell("am", "start", "-W", "-n", "com.deepcook.app/.MainActivity")
+        shell("am", "force-stop", APP_ID)
+        shell("am", "start", "-W", "-n", MAIN_ACTIVITY)
         shell("wm", "size", "1800x1200")
         shell("wm", "density", "320")
         capture("home-tablet-900")

@@ -20,8 +20,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -30,6 +33,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -76,13 +81,18 @@ fun CookingScreen(
     onComplete: () -> Unit,
     onDeleteNote: (String) -> Unit,
 ) {
+    if (recipe.steps.isEmpty()) {
+        EmptyState("这道菜暂无步骤", "可返回查看材料和菜谱说明。", "返回", onAction = onBack)
+        return
+    }
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showTimers by remember { mutableStateOf(false) }
     var showDirectory by remember { mutableStateOf(false) }
-    var showHistory by remember { mutableStateOf(false) }
+    var showConversation by rememberSaveable(recipe.id) { mutableStateOf(false) }
+    var focusConversation by remember { mutableStateOf(false) }
     var showNotes by remember { mutableStateOf(false) }
-    var question by remember { mutableStateOf("") }
+    var question by rememberSaveable(recipe.id) { mutableStateOf("") }
     var listening by remember { mutableStateOf(false) }
     // A small orb expands with live words and keeps the recipe controls available underneath.
     var assistant by remember { mutableStateOf(AssistantPhase.Hidden) }
@@ -183,6 +193,8 @@ fun CookingScreen(
         offline.stop()
         wakeRef.value?.stop()
         speaker.stop()
+        showConversation = false
+        focusConversation = false
         listening = true
         assistantError = null
         transcript = ""
@@ -336,8 +348,6 @@ fun CookingScreen(
     // The assistant floats above the measured controls, with no modal backdrop or touch shield.
     Box(Modifier.fillMaxSize()) {
         Scaffold(
-        // The whole screen ends above the keyboard, so the input row sits exactly on top of it
-        // instead of being covered or padded twice.
         modifier = Modifier.windowInsetsPadding(
             WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom),
         ),
@@ -361,6 +371,9 @@ fun CookingScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbars) },
+        floatingActionButton = {
+            if (assistant == AssistantPhase.Hidden) KitchenAssistantOrb(onClick = { showConversation = true })
+        },
         bottomBar = {
             Surface(modifier = Modifier.onSizeChanged { bottomBarHeight = it.height }, tonalElevation = 3.dp) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -374,60 +387,6 @@ fun CookingScreen(
                                 timers = state.timers,
                                 onCancel = vm::cancelTimer,
                             )
-                        }
-                        if (state.ai.question.isNotEmpty()) {
-                            AiAnswerCard(state.ai, onClick = { showHistory = true })
-                        }
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            OutlinedTextField(
-                                value = question,
-                                onValueChange = {
-                                    if (listening) closeAssistant()
-                                    question = it.take(120)
-                                },
-                                modifier = Modifier.weight(1f).heightIn(min = 52.dp).focusRequester(questionFocus),
-                                placeholder = { Text("问一句：盐放多少？") },
-                                singleLine = true,
-                                shape = RoundedCornerShape(24.dp),
-                                textStyle = MaterialTheme.typography.bodyMedium,
-                            )
-                            if (preferences.voiceInputEnabled) {
-                                // A stop square while listening reads as "正在收声，点这里停";
-                                // the microphone icon alone looked like a mute toggle.
-                                val mic: @Composable () -> Unit = {
-                                    Icon(
-                                        if (listening) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                                        if (listening) "停止听" else "说话",
-                                    )
-                                }
-                                if (listening) {
-                                    FilledIconButton(
-                                        onClick = { closeAssistant() },
-                                        modifier = Modifier.size(52.dp),
-                                    ) { mic() }
-                                } else {
-                                    FilledTonalIconButton(
-                                        onClick = { requestMic() },
-                                        modifier = Modifier.size(52.dp),
-                                    ) { mic() }
-                                }
-                            }
-                            FilledIconButton(
-                                onClick = {
-                                    if (listening) closeAssistant()
-                                    speaker.stop()
-                                    vm.ask(question)
-                                    question = ""
-                                    keyboard?.hide()
-                                },
-                                enabled = state.ready && question.isNotBlank(),
-                                modifier = Modifier.size(52.dp),
-                            ) {
-                                Icon(Icons.AutoMirrored.Rounded.Send, "发送")
-                            }
                         }
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -494,7 +453,8 @@ fun CookingScreen(
                 }
                 key(step.id) {
                     Column(
-                        Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
+                        Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())
+                            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         Surface(
@@ -558,12 +518,12 @@ fun CookingScreen(
             onRetry = { beginListening() },
             onType = {
                 closeAssistant()
-                questionFocus.requestFocus()
-                keyboard?.show()
+                focusConversation = true
+                showConversation = true
             },
             onAnswer = {
                 closeAssistant()
-                showHistory = true
+                showConversation = true
             },
             modifier = Modifier.align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
@@ -623,39 +583,87 @@ fun CookingScreen(
         }
     }
 
-    if (showHistory) {
+    if (showConversation) {
         val exchanges = buildList {
             addAll(state.ai.history)
             if (state.ai.question.isNotEmpty() && lastOrNull()?.question != state.ai.question) {
                 add(AiExchange(state.ai.question, state.ai.answer))
             }
         }
-        ModalBottomSheet(onDismissRequest = { showHistory = false }) {
-            LazyColumn(
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+        fun sendQuestion() {
+            if (!state.ready || question.isBlank()) return
+            speaker.stop()
+            vm.ask(question)
+            question = ""
+            keyboard?.hide()
+        }
+        fun closeConversation() {
+            focusConversation = false
+            showConversation = false
+        }
+        ModalBottomSheet(onDismissRequest = { closeConversation() }) {
+            val conversation = rememberLazyListState()
+            LaunchedEffect(exchanges.size) {
+                if (exchanges.isNotEmpty()) conversation.scrollToItem(exchanges.lastIndex)
+            }
+            LaunchedEffect(focusConversation) {
+                if (focusConversation) {
+                    questionFocus.requestFocus()
+                    keyboard?.show()
+                    focusConversation = false
+                }
+            }
+            Column(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                item { Text("这次做菜的问与答", style = MaterialTheme.typography.titleLarge) }
-                if (exchanges.isEmpty()) {
-                    item {
-                        Text(
-                            "还没有问过 AI。",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 32.dp),
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("小厨", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    IconButton(onClick = { closeConversation() }) { Icon(Icons.Rounded.Close, "关闭小厨") }
+                }
+                Text(
+                    "第 ${index + 1} 步 · ${step.title}",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (exchanges.isNotEmpty()) {
+                    LazyColumn(
+                        modifier = Modifier.weight(1f, fill = false),
+                        state = conversation,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(exchanges.size) { position ->
+                            val exchange = exchanges[position]
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(exchange.question, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                if (position == exchanges.lastIndex && state.ai.thinking && exchange.answer.isBlank()) {
+                                    Text("正在想…", style = MaterialTheme.typography.bodyLarge)
+                                } else {
+                                    Text(exchange.answer, style = MaterialTheme.typography.bodyLarge)
+                                }
+                            }
+                        }
                     }
                 }
-                items(exchanges.size) { position ->
-                    val exchange = exchanges[position]
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            exchange.question,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(exchange.answer, style = MaterialTheme.typography.bodyLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        value = question,
+                        onValueChange = { question = it.take(120) },
+                        modifier = Modifier.weight(1f).focusRequester(questionFocus),
+                        label = { Text("想问这一步什么？") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                        keyboardActions = KeyboardActions(onSend = { sendQuestion() }),
+                        trailingIcon = {
+                            IconButton(onClick = { sendQuestion() }, enabled = state.ready && question.isNotBlank()) {
+                                Icon(Icons.AutoMirrored.Rounded.Send, "发送")
+                            }
+                        },
+                    )
+                    if (preferences.voiceInputEnabled) {
+                        FilledTonalIconButton(onClick = { requestMic() }) {
+                            Icon(Icons.Rounded.Mic, "说话")
+                        }
                     }
-                    if (position == exchanges.lastIndex) Spacer(Modifier.height(32.dp))
                 }
             }
         }
@@ -721,36 +729,6 @@ private fun NoteBanner(note: com.deepcook.app.core.model.DishNote, count: Int, o
                 Icons.Rounded.ChevronRight,
                 null,
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
-            )
-        }
-    }
-}
-
-@Composable
-private fun AiAnswerCard(ai: CookingViewModel.AiUi, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                ai.question,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = .75f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                if (ai.answer.isNotEmpty()) ai.answer else if (ai.thinking) "正在想…" else "",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }

@@ -23,19 +23,16 @@ sealed interface AiEvent {
     data object Offline : AiEvent
 
     /** [status] is the HTTP code when the server answered, null when the connection failed. */
-    data class Failed(val status: Int? = null) : AiEvent
+    data class Failed(val status: Int? = null, val message: String? = null) : AiEvent
 }
 
 /** One finished question/answer pair, kept only for this cooking session. */
 data class AiExchange(val question: String, val answer: String)
 
 interface AiGateway {
-    /**
-     * Streams one answer. [model] overrides the default, which the cooking screen uses to fall
-     * back to a second free model when the primary one is rate limited.
-     */
-    fun stream(messages: List<AiMessage>, model: String? = null): Flow<AiEvent>
+    /** Streams one answer from the model configured on the server. */
+    fun stream(messages: List<AiMessage>): Flow<AiEvent>
 
-    /** One non-streaming answer, used for field enrichment; null when the call failed. */
+    /** Collects a complete answer for editing and field enrichment. */
     suspend fun complete(messages: List<AiMessage>): String?
 }

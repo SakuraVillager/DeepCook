@@ -6,7 +6,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStoreFile
-import com.deepcook.app.BuildConfig
 import com.deepcook.app.data.cloud.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +24,7 @@ import com.deepcook.app.data.ai.AiGateway
 import com.deepcook.app.data.ai.AssetPlaybook
 import com.deepcook.app.data.ai.NoteSuggester
 import com.deepcook.app.data.ai.RecipeEnricher
-import com.deepcook.app.data.ai.ZhipuGateway
+import com.deepcook.app.data.ai.CloudAiGateway
 import com.deepcook.app.data.lookup.AndroidNetworkStatus
 import com.deepcook.app.data.lookup.AiRecipeLookup
 import com.deepcook.app.data.lookup.CatalogFirstLookup
@@ -214,11 +213,8 @@ class AppContainer(context: Context, cloudEnabled: Boolean = true) {
         },
     )
 
-    /** The cooking assistant. The key is injected at build time and never leaves the app. */
-    val ai: AiGateway = ZhipuGateway(
-        apiKey = BuildConfig.DEEPCOOK_AI_KEY,
-        network = AndroidNetworkStatus(context),
-    )
+    /** The cooking assistant uses the same cloud session as the account and community. */
+    val ai: AiGateway = CloudAiGateway(cloudApi)
 
     /**
      * Prefill order, fixed: bundled catalogue → pinned HowToCook page → model draft → the user's

@@ -4,6 +4,8 @@ import androidx.datastore.core.DataStoreFactory
 import androidx.test.platform.app.InstrumentationRegistry
 import com.deepcook.app.core.model.ThemeMode
 import com.deepcook.app.core.model.UserPreferences
+import com.deepcook.app.data.CookSessionSerializer
+import com.deepcook.app.data.LocalCookSessionStore
 import com.deepcook.app.data.LocalUserDataRepository
 import com.deepcook.app.data.UserDataSerializer
 import kotlinx.coroutines.*
@@ -13,6 +15,22 @@ import org.junit.Test
 import java.io.File
 
 class StoragePersistenceTest {
+    @Test fun unreadableTimerProgressDoesNotFailObserversOrReplaceTheFile() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val original = "{\"session\":"
+        val file = File(context.cacheDir, "test-cook-session-${System.nanoTime()}.json")
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            file.writeText(original)
+            val sessions = LocalCookSessionStore(DataStoreFactory.create(CookSessionSerializer, scope = scope) { file })
+            assertNull(sessions.session.first())
+            assertEquals(original, file.readText())
+        } finally {
+            scope.coroutineContext[Job]!!.cancelAndJoin()
+            file.delete()
+        }
+    }
+
     @Test fun persistsAcrossStoreRecreationAndClearsOnlyRequestedData() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val file = File(context.cacheDir, "test-user-${System.nanoTime()}.json")

@@ -19,7 +19,6 @@ import com.deepcook.app.data.ai.ContextBuilder
 import com.deepcook.app.data.ai.Playbook
 import com.deepcook.app.data.ai.RecipeEnricher
 import com.deepcook.app.data.ai.SafetyRules
-import com.deepcook.app.data.ai.ZhipuGateway
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -281,51 +280,39 @@ class CookingViewModel(
             var got = false
             var failure: AiEvent? = null
             try {
-                for (attempt in 1..MAX_ATTEMPTS) {
-                    if (token != askToken) return@launch
-                    // When the primary free model is queued, the second attempt uses the fallback.
-                    val model = if (attempt > 1 && failure == AiEvent.Busy) {
-                        ZhipuGateway.FALLBACK_MODEL
-                    } else {
-                        null
-                    }
-                    ai.stream(
-                        contextBuilder.messages(
-                            recipe = recipe,
-                            stepIndex = _state.value.stepIndex,
-                            user = user,
-                            titles = titles,
-                            question = question,
-                            history = _state.value.ai.history,
-                            overlay = overlay,
-                        ),
-                        model = model,
-                    ).collect { event ->
-                        when (event) {
-                            is AiEvent.Delta -> {
-                                if (!got) timeout.cancel()
-                                got = true
-                                if (token == askToken) {
-                                    speechBuffer.append(event.text)
-                                    drainSpeech()
-                                    _state.update { current ->
-                                        val base = if (current.ai.timedOut) "" else current.ai.answer
-                                        current.copy(
-                                            ai = current.ai.copy(
-                                                answer = base + event.text,
-                                                thinking = false,
-                                                timedOut = false,
-                                            ),
-                                        )
-                                    }
+                ai.stream(
+                    contextBuilder.messages(
+                        recipe = recipe,
+                        stepIndex = _state.value.stepIndex,
+                        user = user,
+                        titles = titles,
+                        question = question,
+                        history = _state.value.ai.history,
+                        overlay = overlay,
+                    ),
+                ).collect { event ->
+                    when (event) {
+                        is AiEvent.Delta -> {
+                            if (!got) timeout.cancel()
+                            got = true
+                            if (token == askToken) {
+                                speechBuffer.append(event.text)
+                                drainSpeech()
+                                _state.update { current ->
+                                    val base = if (current.ai.timedOut) "" else current.ai.answer
+                                    current.copy(
+                                        ai = current.ai.copy(
+                                            answer = base + event.text,
+                                            thinking = false,
+                                            timedOut = false,
+                                        ),
+                                    )
                                 }
                             }
-
-                            else -> failure = event
                         }
+
+                        else -> failure = event
                     }
-                    if (got || token != askToken) break
-                    if (attempt < MAX_ATTEMPTS && failure != AiEvent.Busy) delay(RETRY_DELAY_MS)
                 }
             } catch (error: CancellationException) {
                 throw error
@@ -343,7 +330,7 @@ class CookingViewModel(
                 }
                 _speech.tryEmit(prefix)
                 _speech.tryEmit(text)
-            } else {
+            } else if (failure == AiEvent.Done) {
                 answerCache.put(cacheKey, answer)
                 _state.update {
                     it.copy(
@@ -353,6 +340,8 @@ class CookingViewModel(
                         ),
                     )
                 }
+            } else {
+                _state.update { it.copy(ai = it.ai.copy(thinking = false)) }
             }
         }
     }
@@ -370,13 +359,13 @@ class CookingViewModel(
 
     /** Turns the last transport failure into something the screen can say out loud. */
     private fun failureText(failure: AiEvent?, step: String): Pair<String, String> = when (failure) {
-        AiEvent.Busy -> "AI 正忙（免费模型排队中），过几秒再问一次" to step
+        AiEvent.Busy -> "小厨正在忙，请稍后重试" to step
         AiEvent.Offline -> "手机没网" to step
-        is AiEvent.Failed -> when (failure.status) {
-            401, 403 -> "AI 认证失败（${failure.status}），检查 key" to step
-            null -> "连不上 AI" to step
-            else -> "AI 出错了（${failure.status}）" to step
-        }
+        is AiEvent.Failed -> (failure.message ?: when (failure.status) {
+            401 -> "请先登录再使用小厨"
+            403 -> "当前账号未获准使用小厨"
+            else -> "小厨暂时无法回复"
+        }).trimEnd('。') to step
 
         else -> "AI 没回应" to step
     }
@@ -392,9 +381,7 @@ class CookingViewModel(
 
     private companion object {
         const val FIRST_TOKEN_TIMEOUT_MS = 2_500L
-        const val RETRY_DELAY_MS = 1_000L
         const val ENRICH_DELAY_MS = 6_000L
-        const val MAX_ATTEMPTS = 2
         const val HISTORY_LIMIT = 10
     }
 }

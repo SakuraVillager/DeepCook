@@ -6,17 +6,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// The assistant key lives in local.properties (gitignored) and reaches the app through BuildConfig.
-// It is never written into a tracked file.
-val localProperties = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.isFile) file.inputStream().use { load(it) }
-}
-val aiKey = localProperties.getProperty("DEEPCOOK_AI_KEY").orEmpty()
-
 // Release signing material stays outside the checkout and CI artifacts.
 val releaseSigningPath = System.getenv("DEEPCOOK_SIGNING_PROPERTIES")
-    ?: "${System.getProperty("user.home")}/.config/deepcook-signing/release-signing.properties"
+    ?: "${System.getProperty("user.home")}/.config/deepcook-signing-v2/release-signing.properties"
 val releaseSigningFile = file(releaseSigningPath)
 val releaseSigning = Properties().apply {
     if (releaseSigningFile.isFile) releaseSigningFile.inputStream().use { load(it) }
@@ -26,13 +18,12 @@ android {
     namespace = "com.deepcook.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.deepcook.app"
+        applicationId = "cn.jijiz.deepcook"
         minSdk = 26
         targetSdk = 36
-        versionCode = 25
-        versionName = "0.6.2"
+        versionCode = 26
+        versionName = "0.6.3"
         testInstrumentationRunner = "com.deepcook.app.LocalDataTestRunner"
-        buildConfigField("String", "DEEPCOOK_AI_KEY", "\"" + aiKey.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
         // The keyword spotter ships native libs; phones are all arm64 or armv7.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
@@ -43,6 +34,7 @@ android {
     signingConfigs {
         if (releaseSigningFile.isFile) create("official") {
             storeFile = file(releaseSigning.getProperty("storeFile"))
+            storeType = releaseSigning.getProperty("storeType")
             storePassword = releaseSigning.getProperty("storePassword")
             keyAlias = releaseSigning.getProperty("keyAlias")
             keyPassword = releaseSigning.getProperty("keyPassword")
@@ -51,8 +43,6 @@ android {
     buildTypes {
         getByName("release") {
             signingConfig = signingConfigs.findByName("official")
-            // Distributed packages must never contain a developer's AI service credential.
-            buildConfigField("String", "DEEPCOOK_AI_KEY", "\"\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

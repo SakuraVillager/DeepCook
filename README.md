@@ -1,6 +1,6 @@
 # DeepCook
 
-正式安装包：**0.6.2 / Android 8.0+ / 137.9 MB**。[服务器直接下载](https://deepcook-backend.jijiz.cn/deepcook-api/v1/downloads/DeepCook-0.6.2.apk) · [GitHub 下载](https://github.com/SakuraVillager/DeepCook/releases/download/v0.6.2/DeepCook-0.6.2.apk)。沿用 0.6.1 正式签名，可覆盖升级。
+正式安装包为 **0.6.3 / Android 8.0+**。这是使用独立应用 ID 的「DeepCook 新版」，可与 0.6.2 同时安装。登录原有账号可同步云端数据，旧版未同步的本机资料仍留在旧应用内。 [服务器下载](https://deepcook-backend.jijiz.cn/deepcook-api/v1/downloads/DeepCook-0.6.3.apk) · [GitHub Release](https://github.com/SakuraVillager/DeepCook/releases/tag/v0.6.3)
 
 Kotlin 原生 Android 菜谱应用：暖黄 Material 3 主题，云端账号登录、离线找菜、组合搜索、收藏、烹饪模式、个人菜谱编辑、资料补全与本地设置。
 
@@ -34,6 +34,8 @@ Debug APK：`app/build/outputs/apk/debug/app-debug.apk`。最低系统 Android 8
 > 没有这份缓存时，从 sherpa-onnx 发布包 `sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2` 解出同名两个文件即可。
 
 日常体验与性能检查使用 `app/build/outputs/apk/preview/app-preview.apk`：关闭调试、开启 R8 与资源缩减，使用本机 Debug 密钥签名，方便直接安装覆盖开发版。网站分发使用 `release` 优化构建和独立正式签名，签名密钥与口令配置保存在仓库之外。Compose 与 AndroidX 附带的基线配置会合并进入优化构建；Debug 构建保留调试工具，仅用于开发与自动测试。
+
+在线小厨复用 Android 云端账号的登录会话，和 Web 使用同一个服务端网关。账号权限、模型选择与配额在服务器管理，APK 无需配置模型密钥。
 
 使用 AGP 9.3 / Gradle 9.5、内置 Kotlin 和 Kotlin 2.4.10 Compose/Serialization 插件。
 Compose BOM 2025.12.01、Lifecycle 2.10、Coil 3.3 保持与 SDK 36 兼容；较新版本要求 SDK 37，因此本阶段未升级。

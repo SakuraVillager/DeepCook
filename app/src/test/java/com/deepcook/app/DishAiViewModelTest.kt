@@ -158,7 +158,7 @@ class DishAiViewModelTest {
         var calls = 0
             private set
 
-        override fun stream(messages: List<AiMessage>, model: String?): Flow<AiEvent> {
+        override fun stream(messages: List<AiMessage>): Flow<AiEvent> {
             calls++
             return flow { events.forEach { emit(it) } }
         }
@@ -167,7 +167,7 @@ class DishAiViewModelTest {
     }
 
     private class SilentGateway : AiGateway {
-        override fun stream(messages: List<AiMessage>, model: String?): Flow<AiEvent> =
+        override fun stream(messages: List<AiMessage>): Flow<AiEvent> =
             flow { awaitCancellation() }
 
         override suspend fun complete(messages: List<AiMessage>): String? = null

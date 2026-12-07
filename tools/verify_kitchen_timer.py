@@ -8,6 +8,9 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 
+APP_ID = "cn.jijiz.deepcook"
+MAIN_ACTIVITY = f"{APP_ID}/com.deepcook.app.MainActivity"
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/screenshots"
 
@@ -81,19 +84,19 @@ def main():
         while time.monotonic() < deadline:
             dump = shell("dumpsys", "notification", "--noredact")
             if f"{label} · 时间到" in dump:
-                evidence[label] = {"alarm_received": True, "pid": shell("pidof", "com.deepcook.app", check=False).strip()}
+                evidence[label] = {"alarm_received": True, "pid": shell("pidof", APP_ID, check=False).strip()}
                 (ROOT / f"artifacts/{label}-notifications.txt").write_text(dump, encoding="utf-8")
                 return
             time.sleep(2)
         raise AssertionError(f"No deadline notification after {label}")
 
     def stop_alarm():
-        shell("am", "start", "-W", "-n", "com.deepcook.app/.MainActivity", "--es", "timer_recipe", "braised-pork")
+        shell("am", "start", "-W", "-n", MAIN_ACTIVITY, "--es", "timer_recipe", "braised-pork")
         time.sleep(2)
         tap("停止提醒")
 
-    shell("pm", "revoke", "com.deepcook.app", "android.permission.POST_NOTIFICATIONS", check=False)
-    shell("am", "start", "-W", "-n", "com.deepcook.app/.MainActivity")
+    shell("pm", "revoke", APP_ID, "android.permission.POST_NOTIFICATIONS", check=False)
+    shell("am", "start", "-W", "-n", MAIN_ACTIVITY)
     time.sleep(2)
     capture("kitchen-feature-home-counts")
     tap("红烧肉")
@@ -106,7 +109,7 @@ def main():
     assert any(n.get("text") == "启用计时提醒" for n in hierarchy().iter("node"))
     tap("开启通知")
     capture("kitchen-notification-system-permission")
-    shell("pm", "grant", "com.deepcook.app", "android.permission.POST_NOTIFICATIONS")
+    shell("pm", "grant", APP_ID, "android.permission.POST_NOTIFICATIONS")
     time.sleep(1)
     # A grant made by adb while the system dialog is showing can leave that dialog visible.
     nodes = list(hierarchy().iter("node"))
@@ -118,12 +121,12 @@ def main():
     time.sleep(1)
     tap("开始计时")
     capture("kitchen-timer-running")
-    old_pid = shell("pidof", "com.deepcook.app").strip()
+    old_pid = shell("pidof", APP_ID).strip()
     shell("input", "keyevent", "3")
     time.sleep(2)
-    shell("am", "kill", "com.deepcook.app")
+    shell("am", "kill", APP_ID)
     time.sleep(1)
-    assert not shell("pidof", "com.deepcook.app", check=False).strip(), "The background process did not exit"
+    assert not shell("pidof", APP_ID, check=False).strip(), "The background process did not exit"
     evidence["process_killed"] = old_pid
     print("Background process exited; waiting for system alarm", flush=True)
     wait_alarm(process_label, 55)

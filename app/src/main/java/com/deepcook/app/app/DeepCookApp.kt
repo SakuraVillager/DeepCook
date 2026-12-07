@@ -30,6 +30,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.deepcook.app.R
 import com.deepcook.app.core.designsystem.*
+import com.deepcook.app.core.model.Recipe
 import com.deepcook.app.core.model.USER_RECIPE_ID_PREFIX
 import com.deepcook.app.core.model.recommendationProfile
 import com.deepcook.app.data.ai.ServingScale
@@ -101,6 +102,15 @@ data class Reader(val recipeId: String, val initialStepId: String? = null, val s
 @Serializable data class RecipeEditor(val recipeId: String? = null)
 
 @Serializable data class Settings(val section: String = "main")
+
+@Composable
+private fun recipeAssistantViewModel(recipe: Recipe, container: AppContainer): DishAiViewModel =
+    viewModel(
+        key = "dish-assistant-${recipe.id}-${recipe.version}",
+        factory = viewModelFactory {
+            initializer { DishAiViewModel(recipe, container.ai, container.userData, container.aiOverlays) }
+        },
+    )
 
 @Composable
 fun DeepCookApp(
@@ -284,18 +294,7 @@ fun DeepCookApp(
                         if (recipe == null) {
                             EmptyState("没有找到这道菜", "内容可能已更新，请返回重新选择。", "返回", { nav.popBackStack() })
                         } else {
-                            val dishAi: DishAiViewModel = viewModel(
-                                factory = viewModelFactory {
-                                    initializer {
-                                        DishAiViewModel(
-                                            recipe = recipe,
-                                            ai = container.ai,
-                                            userData = container.userData,
-                                            overlays = container.aiOverlays,
-                                        )
-                                    }
-                                },
-                            )
+                            val dishAi = recipeAssistantViewModel(recipe, container)
                             val community: CommunityViewModel = viewModel(
                                 key = "community-${recipe.id}",
                                 factory = viewModelFactory {
@@ -338,11 +337,12 @@ fun DeepCookApp(
                         val recipe = state.recipes.find { it.id == args.recipeId }?.let { ServingScale.recipe(it, args.servingsBase, args.targetServings) }
                         if (recipe != null) {
                             ReaderScreen(
-                                recipe,
-                                args.initialStepId,
-                                state.user.preferences,
-                                container.cookSessions,
-                                args.showTimers,
+                                recipe = recipe,
+                                initialStep = args.initialStepId,
+                                preferences = state.user.preferences,
+                                sessions = container.cookSessions,
+                                dishAi = recipeAssistantViewModel(recipe, container),
+                                showTimers = args.showTimers,
                             ) { step ->
                                 nav.previousBackStackEntry?.savedStateHandle?.set("readStep", step)
                                 nav.popBackStack()

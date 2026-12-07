@@ -36,6 +36,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 data class TimerDraft(val label: String, val seconds: Long, val stepId: String?, val detected: String? = null)
 
@@ -118,7 +119,11 @@ class CookingTimerUi(
                 action()
             } catch (failure: Exception) {
                 if (failure is CancellationException) throw failure
-                error = "计时操作未完成，请检查提醒权限后重试。"
+                error = if (failure is IOException) {
+                    "无法读取或保存计时进度，请稍后重试。"
+                } else {
+                    "计时操作未完成，请检查提醒权限后重试。"
+                }
             } finally {
                 busy = false
             }

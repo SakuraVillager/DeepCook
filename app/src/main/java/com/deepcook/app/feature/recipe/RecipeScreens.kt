@@ -99,7 +99,7 @@ fun DetailScreen(
     }
     // Cover, introduction and the sticky section bar are always the first three lazy items.
     val headerItems = 3
-    val sections = remember(recipe.id) {
+    val sections = remember(recipe.preparationItems.isNotEmpty(), recipe.noteItems.isNotEmpty()) {
         buildList {
             add("材料")
             if (recipe.preparationItems.isNotEmpty()) add("准备")
@@ -108,19 +108,13 @@ fun DetailScreen(
             add("来源")
         }
     }
-    // Each step has a lazy item, so a reader can return to that exact step. Walking the
-    // visible sections keeps this mapping correct when 准备 or 注意 is hidden. The "问 AI"
-    // block is a second item under 材料, so that section owns two lazy items.
-    val sectionIndices = remember(recipe.id) {
+    // Each step has a lazy item, so a reader can return to that exact step.
+    val sectionIndices = remember(sections, recipe.steps.size) {
         buildMap {
             var index = headerItems
             sections.forEach { section ->
                 put(section, index)
-                index += when (section) {
-                    "步骤" -> recipe.steps.size + 1
-                    "材料" -> 2
-                    else -> 1
-                }
+                index += if (section == "步骤") recipe.steps.size + 1 else 1
             }
         }
     }
@@ -132,7 +126,7 @@ fun DetailScreen(
             if (offset == null) 0 else (topInset - offset).coerceIn(0, topInset)
         }
     }
-    val activeSection by remember(sections, topInset) {
+    val activeSection by remember(sectionIndices, topInset) {
         derivedStateOf {
             val visible = listState.layoutInfo.visibleItemsInfo
             val stickyHeight = tabHeight + if (tabInset > 0) topInset else 0
@@ -146,7 +140,8 @@ fun DetailScreen(
     }
     LaunchedEffect(restoredStep) {
         if (restoredStep != null) {
-            val stepIndex = recipe.steps.indexOfFirst { it.id == restoredStep }.coerceAtLeast(0)
+            val stepIndex = recipe.steps.indexOfFirst { it.id == restoredStep }
+            if (stepIndex < 0) return@LaunchedEffect
             val target = sectionIndices.getValue("步骤") + 1 + stepIndex
             // Position once, with the height the header will have when pinned.
             // Scrolling once with the unpinned height hides the section title.
@@ -194,6 +189,7 @@ fun DetailScreen(
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
                 state = listState,
+                contentPadding = PaddingValues(bottom = 72.dp),
                 modifier = Modifier.widthIn(
                     max = 840.dp,
                 ).fillMaxWidth().padding(bottom = padding.calculateBottomPadding()),
@@ -332,17 +328,6 @@ fun DetailScreen(
                         }
                     }
                 }
-                item(key = "问 AI") {
-                    DishAiSection(
-                        recipe = recipe,
-                        state = dishState,
-                        amountOf = dishAi::amountOf,
-                        onSubstitute = dishAi::askSubstitute,
-                        onDiagnose = dishAi::askDiagnosis,
-                        onRetry = dishAi::retry,
-                        onDismiss = dishAi::dismiss,
-                    )
-                }
                 if (recipe.preparationItems.isNotEmpty()) {
                     item(key = "准备") {
                         DetailSection("准备事项") {
@@ -442,6 +427,17 @@ fun DetailScreen(
                     color = MaterialTheme.colorScheme.surface,
                 ) {}
             }
+            RecipeAssistant(
+                recipe = recipe,
+                state = dishState,
+                amountOf = dishAi::amountOf,
+                onSubstitute = dishAi::askSubstitute,
+                onDiagnose = { dishAi.askDiagnosis(it) },
+                onRetry = dishAi::retry,
+                onDismiss = dishAi::dismiss,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .padding(end = 16.dp, bottom = padding.calculateBottomPadding() + 12.dp),
+            )
         }
     }
 }
@@ -490,14 +486,21 @@ fun ReaderScreen(
     initialStep: String?,
     preferences: UserPreferences,
     sessions: CookSessionStore,
+    dishAi: DishAiViewModel,
     showTimers: Boolean = false,
-    onBack: (String) -> Unit,
+    onBack: (String?) -> Unit,
 ) {
-    var index by rememberSaveable(recipe.id, recipe.version) {
+    if (recipe.steps.isEmpty()) {
+        EmptyState("这道菜暂无步骤", "可返回查看材料和菜谱说明。", "返回", onAction = { onBack(null) })
+        return
+    }
+    var selectedIndex by rememberSaveable(recipe.id, recipe.version) {
         mutableIntStateOf(recipe.steps.indexOfFirst { it.id == initialStep }.coerceAtLeast(0))
     }
     var showDirectory by remember { mutableStateOf(false) }
-    val step = recipe.steps[index.coerceIn(recipe.steps.indices)]
+    val index = selectedIndex.coerceIn(recipe.steps.indices)
+    val step = recipe.steps[index]
+    val dishState by dishAi.state.collectAsStateWithLifecycle()
     val timerUi = rememberCookingTimers(recipe, sessions, showTimers)
     androidx.activity.compose.BackHandler { onBack(step.id) }
     KeepAwake(preferences.keepScreenOn)
@@ -530,7 +533,7 @@ fun ReaderScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     OutlinedButton(onClick = {
-                        index--
+                        selectedIndex = index - 1
                     }, enabled = index > 0, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
@@ -542,7 +545,7 @@ fun ReaderScreen(
                         ) {
                             onBack(step.id)
                         } else {
-                            index++
+                            selectedIndex = index + 1
                         }
                     }, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
                         Text(
@@ -578,7 +581,8 @@ fun ReaderScreen(
                 }
                 key(step.id) {
                     Column(
-                        Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
+                        Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())
+                            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         Surface(
@@ -634,6 +638,17 @@ fun ReaderScreen(
                     }
                 }
             }
+            RecipeAssistant(
+                recipe = recipe,
+                state = dishState,
+                amountOf = { it.amount },
+                onSubstitute = dishAi::askSubstitute,
+                onDiagnose = { dishAi.askDiagnosis(it, step) },
+                onRetry = dishAi::retry,
+                onDismiss = dishAi::dismiss,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 12.dp),
+                step = step,
+            )
         }
     }
     CookingTimerDialogs(timerUi)
@@ -649,7 +664,7 @@ fun ReaderScreen(
                         modifier = Modifier.fillMaxWidth().background(
                             if (n == index) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
                         ).clickable {
-                            index = n
+                            selectedIndex = n
                             showDirectory = false
                         },
                     )

@@ -7,7 +7,9 @@ import com.deepcook.app.core.model.CookSession
 import com.deepcook.app.core.model.CookSessionFile
 import com.deepcook.app.core.model.CookTimer
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 import kotlinx.serialization.SerializationException
 import java.io.InputStream
 import java.io.OutputStream
@@ -72,7 +74,13 @@ object CookSessionSerializer : Serializer<CookSessionFile> {
 }
 
 class LocalCookSessionStore(private val store: DataStore<CookSessionFile>) : CookSessionStore {
-    override val session: Flow<CookSession?> = store.data.map { it.session }
+    override val session: Flow<CookSession?> = store.data
+        .map { it.session }
+        .catch { failure ->
+            if (failure !is IOException) throw failure
+            // Opening a recipe still works if its separate timer file cannot be read.
+            emit(null)
+        }
 
     override suspend fun ensure(recipeId: String, recipeTitle: String, now: Long): CookSession {
         val updated = store.updateData { file ->
